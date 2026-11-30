@@ -2,7 +2,7 @@
 DWSIM Headless Automation Script: Flash Separator Setup & Convergence
 =====================================================================
 Course: CHE F376 / F377 - Design Oriented Project (DOP), BITS Pilani
-Students: Ayushya Ramesh Ojha (f20241228@pilani.bits-pilani.ac.in) & Aryan Jain
+Students: Ayushya Ramesh Ojha & Aryan Jain
 Supervisor: Faculty Advisory, Department of Chemical Engineering
 
 Deliverable #1 for DOP Consent:
