@@ -2,1145 +2,501 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chemical AI Autonomous Project - DWSIM Process Simulator Copilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash Separator Copilot · DWSIM & Aspen HYSYS · BITS Pilani</title>
+  <meta name="description" content="Interactive flash separator simulator with a headless DWSIM / Aspen HYSYS copilot. Wilson VLE and Peng-Robinson solvers running live in the browser. BITS Pilani design project.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M12 7h8v4a6 6 0 0 1 0 12h-8a6 6 0 0 1 0-12z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M10 17h12' stroke='%2334d399' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       ELITE DESIGN SYSTEM: INDUSTRIAL OBSIDIAN DARK MODE
-       Inspired by Linear, Vercel, Stripe & Bloomberg Terminal
-       ========================================================================= */
-
+    /* =====================================================================
+       Design system: neutral canvas, hairline borders, layered shadows,
+       Geist / Geist Mono, Instrument Serif for mathematics.
+       ===================================================================== */
     :root {
-      /* Layered Obsidian & Slate Surfaces */
-      --bg-base: #090a0f;
-      --bg-surface: #12141c;
-      --bg-card: #151824;
-      --bg-panel: #181c28;
-      --bg-hover: #1c2130;
-      --bg-active: #22283a;
-      --bg-subtle: rgba(255, 255, 255, 0.02);
-      
-      /* High-Precision Translucent Borders */
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-light: rgba(255, 255, 255, 0.14);
-      --border-subtle: rgba(255, 255, 255, 0.04);
-      --border-focus: rgba(0, 242, 254, 0.5);
-      --border-hover: rgba(0, 242, 254, 0.35);
-      
-      /* Typography & Text Hierarchy */
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --text-bright: #ffffff;
-      
-      /* High-Precision Technical Accents */
-      --accent-cyan: #00f2fe;
-      --accent-blue: #38bdf8;
-      --accent-teal: #10b981;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-rose: #f43f5e;
-      --accent-indigo: #818cf8;
-      --accent-purple: #c084fc;
-      
-      /* Process Fluid & Piping Colors */
-      --pipe-feed: #38bdf8;
-      --pipe-vap: #00f2fe;
-      --pipe-liq: #10b981;
-      --vessel-metal: #181c28;
-      
-      /* Elevation & Shadows */
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
-      --shadow-lg: 0 12px 36px -4px rgba(0, 0, 0, 0.7);
-      --shadow-cyan-glow: 0 0 20px rgba(0, 242, 254, 0.25);
-      --shadow-emerald-glow: 0 0 20px rgba(16, 185, 129, 0.25);
+      color-scheme: light;
+      --bg-base: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-panel: #f5f5f5;
+      --bg-hover: #f5f5f5;
+      --bg-active: #ebebeb;
+      --bg-subtle: #fafafa;
+
+      --border-color: #ebebeb;
+      --border-light: #e0e0e0;
+      --border-subtle: #f2f2f2;
+      --border-hover: #c9c9c9;
+
+      --text-main: #0a0a0a;
+      --text-bright: #0a0a0a;
+      --text-muted: #525252;
+      --text-dim: #737373;
+
+      --accent-cyan: #0284c7;
+      --accent-blue: #0062d1;
+      --accent-teal: #047857;
+      --accent-emerald: #059669;
+      --accent-amber: #b45309;
+      --accent-rose: #e11d48;
+
+      --pipe-feed: #d97706;
+      --pipe-vap: #0284c7;
+      --pipe-liq: #059669;
+
+      --shadow-sm: 0 1px 1px rgba(0,0,0,.02), 0 2px 4px -1px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.06);
+      --shadow-md: 0 1px 1px rgba(0,0,0,.02), 0 4px 8px -2px rgba(0,0,0,.05), 0 18px 40px -12px rgba(0,0,0,.12);
+
+      --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --radius: 14px;
+      --page: 1360px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    @media (pointer: fine) { html { overscroll-behavior-y: none; } }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-base);
+      background: var(--bg-base);
       color: var(--text-main);
-      font-size: 13px;
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      font-feature-settings: 'ss01', 'cv11';
+      overflow-x: clip;
     }
 
-    ::selection {
-      background: rgba(0, 242, 254, 0.25);
-      color: #ffffff;
-    }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    ::selection { background: #d1fae5; color: #064e3b; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+    code { font-family: var(--font-mono); font-size: .88em; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 5px; padding: 1px 5px; color: var(--text-main); word-break: break-word; }
+    strong { font-weight: 600; color: var(--text-main); }
 
-    /* Top Navigation Bar */
+    :focus-visible { outline: 2px solid var(--accent-emerald); outline-offset: 2px; border-radius: 6px; }
+
+    .skip-link {
+      position: fixed; left: 16px; top: 12px; z-index: 100;
+      background: var(--text-main); color: #fff; padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; text-decoration: none;
+      transform: translateY(-160%); transition: transform .2s var(--ease);
+    }
+    .skip-link:focus-visible { transform: none; }
+
+    /* ---------------- Header ---------------- */
     .top-navbar {
-      background: rgba(9, 10, 15, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.82);
+      -webkit-backdrop-filter: saturate(1.5) blur(16px);
+      backdrop-filter: saturate(1.5) blur(16px);
       border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 0 24px;
-      transition: background 0.2s ease, border-color 0.2s ease;
     }
     .nav-container {
-      max-width: 1540px;
-      margin: 0 auto;
-      height: 64px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: var(--page); margin: 0 auto; padding: 0 24px;
+      height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-logo-badge {
-      background: linear-gradient(135deg, #0284c7 0%, #00f2fe 100%);
-      color: #050811;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.08em;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      height: 28px; padding: 0 9px; border-radius: 7px;
+      background: var(--text-main); color: #fff;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
     }
-    .brand-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.015em;
+    .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-subtitle { display: flex; gap: 6px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-link-out {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+      border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-main);
+      text-decoration: none; border: 1px solid var(--border-light); background: #fff;
+      transition: border-color .15s ease, background-color .15s ease, transform .18s var(--ease);
     }
-    .brand-subtitle {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-    .nav-tabs {
-      display: flex;
-      gap: 5px;
-      background: rgba(18, 20, 28, 0.75);
-      backdrop-filter: blur(8px);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-    }
+    .nav-link-out:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+    /* Tabs row (Vercel-style underline tabs) */
+    .nav-tabs-row { max-width: var(--page); margin: 0 auto; padding: 0 16px; }
+    .nav-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      white-space: nowrap;
+      position: relative; flex-shrink: 0; height: 44px; padding: 0 12px;
+      font-size: 13.5px; color: var(--text-dim); white-space: nowrap;
+      transition: color .15s ease;
     }
-    .nav-tab-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.08);
+    .nav-tab-btn::before {
+      content: ''; position: absolute; inset: 7px 2px; border-radius: 8px; background: transparent;
+      transition: background-color .15s ease; z-index: -1;
     }
-    .nav-tab-btn.active {
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.95) 0%, rgba(0, 242, 254, 0.85) 100%);
-      border-color: rgba(0, 242, 254, 0.5);
-      box-shadow: 0 2px 14px rgba(0, 242, 254, 0.35);
+    .nav-tab-btn:hover { color: var(--text-main); }
+    .nav-tab-btn:hover::before { background: var(--bg-panel); }
+    .nav-tab-btn.active { color: var(--text-main); font-weight: 500; }
+    .nav-tab-btn.active::after {
+      content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px;
+      background: var(--text-main); border-radius: 2px;
     }
+    /* legacy dropdown kept for script compatibility, not shown */
+    .nav-dropdown-btn, .nav-dropdown-menu, .active-section-pill { display: none !important; }
 
-    /* Main Container */
-    .app-main {
-      max-width: 1540px;
-      margin: 0 auto;
-      padding: 20px 24px 48px 24px;
-    }
+    /* ---------------- Layout ---------------- */
+    .app-main { max-width: var(--page); margin: 0 auto; padding: 28px 24px 64px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: tab-in .45s var(--ease) both; }
+    @keyframes tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    /* Tab Switcher with Sleek Fade Animation */
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .tab-content.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    /* Simulator intro */
+    .sim-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 12px 0 24px; }
+    .sim-eyebrow { font-size: 14px; font-weight: 500; color: var(--text-dim); }
+    
+    .sim-h1 { margin-top: 12px; font-size: clamp(30px, 4vw, 44px); line-height: 1.06; font-weight: 500; letter-spacing: -.04em; }
+    .sim-h1 em { font-style: normal; color: #8f8f8f; }
+    .sim-lead { margin-top: 12px; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
 
-    /* Simulator Engine Switcher Bar */
-    .engine-switcher-container {
-      background: #12141c;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-md);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .engine-switcher-container:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-    .engine-switcher-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .engine-label-text {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.80rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-muted);
-    }
+    /* Engine switcher */
+    .engine-switcher-container { margin-bottom: 16px; }
+    .engine-switcher-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .engine-switcher-label { display: none; }
     .engine-toggle-group {
-      display: flex;
-      background: #090a0f;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 4px;
-      gap: 6px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; width: 100%;
+      background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px;
     }
     .engine-toggle-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      text-align: left;
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      padding: 10px 14px; border-radius: 9px; color: var(--text-dim);
+      transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
     }
-    .engine-toggle-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-    .engine-toggle-btn.active {
-      background: #151824;
-      border-color: rgba(0, 242, 254, 0.45);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-    .engine-status-led {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: box-shadow 0.3s ease;
-    }
-    .led-dwsim {
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-    }
-    .led-hysys {
-      background: #00f2fe;
-      box-shadow: 0 0 10px #00f2fe;
-    }
-    .engine-btn-text strong {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .engine-btn-text small {
-      display: block;
-      font-size: 0.70rem;
-      color: var(--text-dim);
-    }
-    .engine-toggle-btn.active .engine-btn-text small {
-      color: var(--text-muted);
-    }
+    .engine-toggle-btn:hover { color: var(--text-main); }
+    .engine-toggle-btn.active { background: #fff; color: var(--text-main); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.04); }
+    .engine-toggle-btn { min-width: 0; }
+    .engine-btn-text { display: flex; flex-direction: column; min-width: 0; }
+    .engine-btn-text strong { font-size: 13.5px; font-weight: 600; color: inherit; }
+    .engine-btn-text small { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .engine-status-led { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #d4d4d4; transition: background-color .2s, box-shadow .2s; }
+    .engine-toggle-btn.active .led-dwsim { background: var(--accent-emerald); box-shadow: 0 0 0 4px rgba(16,185,129,.15); }
+    .engine-toggle-btn.active .led-hysys { background: var(--accent-cyan); box-shadow: 0 0 0 4px rgba(2,132,199,.15); }
 
-    /* Engineering Status Header Ribbon */
+    /* Status ribbon */
     .status-ribbon {
-      background: #12141c;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: var(--shadow-md);
-      transition: border-color 0.2s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
     }
-    .status-ribbon:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .status-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .status-title { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+    .status-desc { font-size: 12.5px; color: var(--text-dim); }
+    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-pill {
+      font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-muted);
     }
     .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 12px #10b981;
-      animation: pulse 1.8s infinite;
-      flex-shrink: 0;
+      position: relative; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-emerald);
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    .pulse-dot::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent-emerald);
+      animation: ping 2.2s cubic-bezier(0,0,.2,1) infinite;
     }
-    .status-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-    .status-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .status-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-    .status-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: #10b981;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-pill::before {
-      content: '';
-      display: inline-block;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    @keyframes ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
 
-    /* Simulator 2-Column Grid Layout */
-    .sim-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 1180px) {
-      .sim-layout {
-        grid-template-columns: 1fr;
-      }
-    }
+    /* Workspace */
+    .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
+    .sim-layout > div { min-width: 0; }
 
-    /* Panels & Cards */
     .eng-card {
-      background: #12141c;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-md);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-    }
-    .eng-card:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: var(--shadow-lg);
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 20px;
     }
     .eng-card-header {
-      background: #151824;
-      border-bottom: 1px solid var(--border-color);
-      padding: 11px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-bottom: 1px solid var(--border-color); background: #fcfcfc;
     }
     .card-heading {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--text-main);
     }
+    .card-heading svg { color: var(--text-dim); flex-shrink: 0; }
     .card-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 3px 8px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
+      padding: 3px 8px; border-radius: 6px; background: var(--bg-panel); border: 1px solid var(--border-color);
     }
 
-    /* PFD Canvas Workspace */
+    /* P&ID */
     .pfd-viewport {
-      background: #090a0f;
-      background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-      position: relative;
-      border-bottom: 1px solid var(--border-color);
-      padding: 16px;
-      min-height: 380px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      padding: 12px;
+      background-color: #fff;
+      background-image: radial-gradient(rgba(0,0,0,.075) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
-    .pfd-svg {
-      width: 100%;
-      height: 370px;
-      display: block;
-    }
+    .pfd-svg { display: block; width: 100%; height: auto; }
+    .pfd-svg text { font-family: var(--font-mono); }
+    .stream-tag-box { font-family: var(--font-mono); font-size: 8.5px; fill: #404040; font-variant-numeric: tabular-nums; }
+    .pipe-flow-active { stroke-dasharray: 24 4; animation: flow 1.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    .boil-bubble { animation: rise 2.4s ease-in infinite; transform-box: fill-box; }
+    .boil-bubble.b2 { animation-delay: .6s; } .boil-bubble.b3 { animation-delay: 1.2s; } .boil-bubble.b4 { animation-delay: 1.8s; }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-34px); opacity: 0; } }
 
-    /* SVG Flow Animation */
-    @keyframes flowPulse {
-      0% { stroke-dashoffset: 40; }
-      100% { stroke-dashoffset: 0; }
-    }
-    .pipe-flow-active {
-      stroke-dasharray: 8 6;
-      animation: flowPulse 1.2s linear infinite;
-    }
-    #pipeFeed, #pipeVapor, #pipeLiquid {
-      transition: opacity 0.3s ease;
-    }
-    #svgLiquidPool, #svgLiquidLine {
-      transition: y 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
-    }
-    @keyframes boilFloat {
-      0% { transform: translateY(0); opacity: 0; }
-      30% { opacity: 0.85; }
-      80% { opacity: 0.6; }
-      100% { transform: translateY(-40px); opacity: 0; }
-    }
-    .boil-bubble {
-      animation: boilFloat 1.6s infinite ease-in;
-    }
-    .boil-bubble.b1 { animation-delay: 0s; }
-    .boil-bubble.b2 { animation-delay: 0.4s; animation-duration: 1.4s; }
-    .boil-bubble.b3 { animation-delay: 0.8s; animation-duration: 1.9s; }
-    .boil-bubble.b4 { animation-delay: 1.2s; animation-duration: 1.5s; }
+    /* Metrics */
+    .metric-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--border-color); }
+    .metric-cell { padding: 16px 18px; border-right: 1px solid var(--border-color); }
+    .metric-cell:last-child { border-right: 0; }
+    .m-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); }
+    .m-val { margin-top: 8px; font-family: var(--font-mono); font-size: 22px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .metric-grid-4 .m-val { color: var(--text-main) !important; }
+    .m-val sup, .status-pill sup { font-size: .62em; line-height: 0; }
+    .m-sub { margin-top: 2px; font-size: 12px; color: var(--text-dim); }
 
-    /* PFD Canvas Data Overlays (Stream Callouts) */
-    .stream-tag-box {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-      fill: #ffffff;
-    }
-
-    /* Key Quantitative Telemetry Grid */
-    .metric-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-    @media (max-width: 768px) {
-      .metric-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .metric-cell {
-      background: #12141c;
-      padding: 12px 16px;
-      transition: background 0.2s ease;
-    }
-    .metric-cell:hover {
-      background: #181b25;
-    }
-    .m-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
-    .m-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-    }
-    .m-sub {
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-
-    /* Heat & Material Balance (H&MB) Stream Table */
-    .hmb-table-wrap {
-      padding: 14px 16px;
-      overflow-x: auto;
-    }
-    table.hmb-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 11px;
-      font-family: 'Inter', sans-serif;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    table.hmb-table th {
-      background: #151824;
-      color: var(--text-muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-      text-align: left;
-      position: sticky;
-      top: 0;
-      white-space: nowrap;
-    }
-    table.hmb-table th:last-child {
-      border-right: none;
-    }
-    table.hmb-table td {
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-      color: var(--text-main);
-      transition: background 0.15s ease;
-    }
-    table.hmb-table td:last-child {
-      border-right: none;
-    }
-    table.hmb-table tr:last-child td {
-      border-bottom: none;
-    }
-    table.hmb-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
-    }
-    table.hmb-table tr:hover td {
-      background: rgba(0, 242, 254, 0.05);
-    }
-    .mono-cell {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      text-align: right;
-    }
-
-    /* Phase Diagram Container & Canvas */
-    .phase-diag-wrap {
-      padding: 14px 16px;
-    }
-    #canvasVLE, #txyCanvas {
-      width: 100%;
-      height: 205px;
-      background: #090a0f;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      display: block;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Sliders & Controls */
-    .control-block {
-      padding: 16px 18px;
-    }
-    .slider-row {
-      margin-bottom: 16px;
-    }
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-    .slider-title {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .slider-display {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      text-shadow: 0 0 10px rgba(0, 242, 254, 0.35);
-    }
-    .slider-stepper-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .step-btn {
-      background: #181c28;
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .step-btn:hover {
-      background: var(--accent-cyan);
-      color: #050811;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
-      transform: scale(1.05);
-    }
-    .step-btn:active {
-      transform: scale(0.95);
-    }
-    
-    input[type=range] {
-      -webkit-appearance: none;
-      width: 100%;
-      background: transparent;
-    }
-    input[type=range]:focus {
-      outline: none;
-    }
-    input[type=range]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 6px;
-      cursor: pointer;
-      background: #181c28;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    input[type=range]:hover::-webkit-slider-runnable-track {
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-    input[type=range]::-webkit-slider-thumb {
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0284c7 0%, #00f2fe 100%);
-      cursor: pointer;
-      -webkit-appearance: none;
-      margin-top: -6px;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.8), 0 2px 4px rgba(0, 0, 0, 0.4);
-      border: 1.5px solid #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    input[type=range]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-      box-shadow: 0 0 16px rgba(0, 242, 254, 1), 0 2px 6px rgba(0, 0, 0, 0.5);
-    }
-    input[type=range]::-webkit-slider-thumb:active {
-      transform: scale(1.1);
-    }
-
-    /* Preset Chips Container */
-    .preset-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-color);
-    }
-    .preset-chip {
-      background: #151824;
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 7px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      user-select: none;
-    }
-    .preset-chip:hover {
-      background: rgba(0, 242, 254, 0.12);
-      border-color: rgba(0, 242, 254, 0.5);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
-      transform: translateY(-1px);
-    }
-    .preset-chip:active {
-      transform: translateY(0);
-    }
-
-    /* Automation Telemetry Terminal Box */
-    .terminal-view {
-      background: #050608;
-      padding: 12px 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      line-height: 1.65;
-      color: #cbd5e1;
-      height: 165px;
-      overflow-y: auto;
-      border-top: 1px solid var(--border-color);
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
-    }
-    /* Sleek Glowing Custom Scrollbar */
-    .terminal-view::-webkit-scrollbar {
-      width: 5px;
-    }
-    .terminal-view::-webkit-scrollbar-track {
-      background: #090a0f;
-    }
-    .terminal-view::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
-    }
-    .terminal-view::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-cyan);
-      box-shadow: 0 0 8px var(--accent-cyan);
-    }
-    .log-line {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 2px;
-    }
-    .log-ts {
-      color: var(--text-dim);
-      flex-shrink: 0;
-    }
-    .log-tag {
-      color: var(--accent-cyan);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .log-ok {
-      color: var(--accent-teal);
-      font-weight: 600;
-    }
-    .log-warn {
-      color: var(--accent-amber);
-      font-weight: 600;
-    }
-
-    /* AI Copilot Action Card HUD */
-    .copilot-hud {
-      background: linear-gradient(135deg, rgba(21, 24, 36, 0.95) 0%, rgba(15, 18, 28, 0.98) 100%);
-      border: 1px solid rgba(0, 242, 254, 0.25);
-      border-left: 4px solid var(--accent-cyan);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-top: 16px;
-      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 254, 0.1);
-      transition: all 0.25s ease;
-    }
-    .copilot-hud:hover {
-      border-color: rgba(0, 242, 254, 0.4);
-      box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 242, 254, 0.18);
-    }
-    .copilot-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
-    }
-    .copilot-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 5px;
-      letter-spacing: -0.01em;
-    }
-    .copilot-body {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-    .copilot-actions {
-      display: flex;
-      gap: 10px;
-    }
-    .action-btn {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .action-btn-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #00f2fe 100%);
-      color: #050811;
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(0, 242, 254, 0.35);
-    }
-    .action-btn-primary:hover {
-      box-shadow: 0 0 18px rgba(0, 242, 254, 0.7);
-      transform: translateY(-1px);
-    }
-    .action-btn-primary:active {
-      transform: translateY(0);
-    }
-    .action-btn-secondary {
-      background: #181c28;
-      border: 1px solid var(--border-color);
-      color: #ffffff;
-    }
-    .action-btn-secondary:hover {
-      background: #22283a;
-      border-color: rgba(255, 255, 255, 0.15);
-      transform: translateY(-1px);
-    }
-    .action-btn-secondary:active {
-      transform: translateY(0);
-    }
-
-    /* Text & Explainer Tabs Layout */
-    .doc-page-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      background: #12141c;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 32px 40px;
-      box-shadow: var(--shadow-lg);
-    }
-    .doc-header-block {
-      border-bottom: 2px solid var(--accent-cyan);
-      padding-bottom: 16px;
-      margin-bottom: 28px;
-    }
-    .doc-pre-title {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-cyan);
-      font-weight: 700;
-    }
-    .doc-title {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 6px 0 10px 0;
-      letter-spacing: -0.02em;
-    }
-    .doc-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-    .doc-card {
-      background: #151824;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .doc-card:hover {
-      background: #181b25;
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-    .doc-card-accent {
-      border-left: 4px solid var(--accent-cyan);
-    }
-    .doc-card-teal {
-      border-left: 4px solid var(--accent-teal);
-    }
-    .doc-card-amber {
-      border-left: 4px solid var(--accent-amber);
-    }
-    .doc-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.01em;
-    }
-    .doc-card p {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
-    .doc-card ul, .doc-card ol {
-      margin-left: 20px;
-      color: #cbd5e1;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-    .doc-card li {
-      margin-bottom: 6px;
-    }
-    .doc-alert {
-      background: rgba(0, 242, 254, 0.06);
-      border: 1px solid rgba(0, 242, 254, 0.25);
-      border-left: 4px solid var(--accent-cyan);
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin: 16px 0;
-      color: #cbd5e1;
-    }
-    .doc-alert-info {
-      border-color: rgba(56, 189, 248, 0.3);
-      border-left-color: var(--accent-blue);
-    }
+    /* Stream tables */
+    .hmb-table-wrap { overflow-x: auto; border-top: 1px solid var(--border-color); }
+    .hmb-table, .table-stream { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .hmb-table th, .table-stream th {
+      text-align: left; white-space: nowrap; padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-dim);
+      background: var(--bg-subtle); border-bottom: 1px solid var(--border-color);
+    }
+    .hmb-table td, .table-stream td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; color: var(--text-muted); }
+    .table-stream td:first-child, .hmb-table td:first-child { color: var(--text-main); }
+    .hmb-table tr:last-child td, .table-stream tr:last-child td { border-bottom: 0; }
+    .hmb-table tbody tr:hover, .table-stream tbody tr:hover { background: #fcfcfc; }
+    .mono-cell { font-family: var(--font-mono); font-size: 12.5px; text-align: right; }
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 500; color: var(--accent-teal); background: #ecfdf5; border: 1px solid rgba(5,150,105,.18);
     }
-    .code-box {
-      background: #050608;
+    .status-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    .phase-diag-wrap { padding: 14px; }
+    .phase-diag-wrap canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+    /* Controls */
+    .control-block { padding: 18px; }
+    .slider-row { margin-bottom: 20px; }
+    .slider-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+    .slider-title { font-size: 13px; font-weight: 500; }
+    .slider-display { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .slider-display span:first-child { color: var(--text-main); font-weight: 500; }
+    .slider-stepper-wrap { display: grid; grid-template-columns: 32px 1fr 32px; gap: 10px; align-items: center; }
+    .step-btn {
+      height: 32px; border-radius: 8px; border: 1px solid var(--border-light); background: #fff;
+      font-family: var(--font-mono); font-size: 15px; color: var(--text-muted);
+      transition: border-color .15s ease, color .15s ease, transform .12s var(--ease);
+    }
+    .step-btn:hover { border-color: var(--border-hover); color: var(--text-main); }
+    .step-btn:active { transform: scale(.94); }
+
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; }
+    input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #e5e5e5; }
+    input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: #e5e5e5; }
+    input[type=range]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--text-main); }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%;
+      background: #fff; border: 1px solid rgba(0,0,0,.18); box-shadow: 0 1px 3px rgba(0,0,0,.18);
+      transition: transform .15s var(--ease);
+    }
+    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1px solid rgba(0,0,0,.18); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+    input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.12); }
+    input[type=range]:focus-visible { outline: none; }
+    input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(16,185,129,.3); }
+
+    .preset-container { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+    .preset-chip {
+      min-height: 30px; padding: 0 11px; border-radius: 999px; font-size: 12px; color: var(--text-muted);
+      background: #fff; border: 1px solid var(--border-light);
+      transition: border-color .15s ease, color .15s ease, background-color .15s ease, transform .18s var(--ease);
+    }
+    .preset-chip:hover { color: var(--text-main); border-color: var(--text-main); transform: translateY(-1px); }
+    .preset-chip:active { transform: none; background: var(--bg-panel); }
+
+    /* Terminal */
+    .terminal-view {
+      background: #0a0a0a; color: #d4d4d4;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75;
+      padding: 14px 18px; max-height: 260px; overflow: auto;
+      border-top: 1px solid #000; border-bottom: 1px solid var(--border-color);
+    }
+    .terminal-view::before {
+      content: 'Solver trace'; display: block; margin-bottom: 6px; color: #737373;
+      font-size: 10.5px;
+    }
+    .terminal-view > div { white-space: pre-wrap; word-break: break-word; }
+    .log-ts { color: #737373; }
+    .log-tag { color: #6ee7b7; }
+    .log-ok { color: #34d399; }
+
+    /* Copilot */
+    .copilot-hud {
+      position: relative; overflow: hidden; border-radius: 12px; padding: 16px;
       border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 14px 18px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--accent-cyan);
-      overflow-x: auto;
-      margin: 12px 0;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+      background: var(--bg-subtle);
+    }
+    .copilot-badge { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--accent-teal); }
+    .copilot-title { margin-top: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+    .copilot-body { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+    .copilot-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .action-btn {
+      height: 36px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      transition: background-color .15s ease, border-color .15s ease, transform .18s var(--ease);
+    }
+    .action-btn:hover { transform: translateY(-1px); }
+    .action-btn:active { transform: scale(.98); }
+    .action-btn-primary { background: var(--text-main); color: #fff; }
+    .action-btn-primary:hover { background: #262626; }
+    .action-btn-secondary { background: #fff; color: var(--text-main); border: 1px solid var(--border-light); }
+    .action-btn-secondary:hover { border-color: var(--border-hover); }
+
+    /* ---------------- Documentation tabs ---------------- */
+    .doc-page-container { max-width: 840px; margin: 0 auto; padding: 32px 0 24px; }
+    .doc-header-block { margin-bottom: 32px; }
+    .doc-pre-title { font-size: 14px; font-weight: 500; color: var(--text-dim); }
+    
+    .doc-title { margin-top: 14px; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.06; font-weight: 500; letter-spacing: -.04em; }
+    .doc-sub { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--text-muted); }
+
+    .doc-card {
+      position: relative; background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius);
+      padding: 24px 28px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    }
+    .doc-card-title { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 10px; }
+    .doc-card p { font-size: 15px; line-height: 1.7; color: var(--text-muted); margin-bottom: 12px; }
+    .doc-card p:last-child { margin-bottom: 0; }
+    .doc-card ul { list-style: none; margin: 4px 0 0; }
+    .doc-card li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.7; color: var(--text-muted); margin-bottom: 10px; }
+    .doc-card li:last-child { margin-bottom: 0; }
+    .doc-card li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #a3a3a3; }
+
+    .code-box {
+      white-space: pre; overflow-x: auto; margin: 14px 0;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7;
+      background: #0a0a0a; color: #e5e5e5; border-radius: 10px; padding: 16px 18px;
     }
 
-    /* Footer */
-    .app-footer {
-      border-top: 1px solid var(--border-color);
-      padding: 20px 24px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 48px;
-    }
-    .app-footer a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-    .app-footer a:hover {
-      color: #ffffff;
-      text-decoration: underline;
-    }
-  
-    /* Textbook-Grade Engineering Mathematics */
     .formula-card {
-      background: #050608;
-      border: 1px solid rgba(0, 242, 254, 0.25);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 8px;
-      padding: 20px 26px;
-      margin: 16px 0 18px 0;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
-      overflow-x: auto;
+      margin: 14px 0; padding: 20px 22px; overflow-x: auto;
+      background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px;
     }
     .math-eq {
-      font-family: 'Cambria Math', 'KaTeX_Main', 'Times New Roman', Georgia, serif;
-      font-size: 1.18rem;
-      color: #f8fafc;
-      line-height: 2.2;
-      letter-spacing: 0.01em;
+      font-family: var(--font-serif); font-size: 21px; line-height: 1.5; color: var(--text-main);
+      text-align: center; white-space: nowrap;
     }
-    .math-eq em {
-      font-style: italic;
-      font-family: inherit;
+    .math-eq em { font-style: italic; }
+    .math-eq sub, .math-eq sup { font-size: .62em; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 4px; line-height: 1.25; }
+    .frac .num { border-bottom: 1px solid currentColor; padding: 0 5px 2px; }
+    .frac .den { padding: 2px 5px 0; }
+    .bracket { font-size: 1.7em; font-weight: 300; vertical-align: middle; line-height: 1; }
+    .sum-block { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .sum-sign { font-size: 1.8em; line-height: 1; }
+    .sum-limits { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: .55em; line-height: 1.2; margin-left: 2px; }
+    .math-arrow { margin: 0 14px; color: var(--text-dim); }
+    .math-sub-heading { margin: 16px 0 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-align: left; }
+
+    .param-pill-box { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .param-pill { font-family: var(--font-mono); font-size: 12px; padding: 4px 9px; border-radius: 6px; background: #fff; border: 1px solid var(--border-light); color: var(--text-muted); }
+
+    .doc-alert { border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.65; color: #0c3a6b; background: #f0f7ff; border: 1px solid #cfe3ff; }
+
+    /* Plain-language overview */
+    .exec-card { padding: 0; overflow: hidden; }
+    .exec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--border-color); background: #fcfcfc; }
+    .exec-kicker { font-size: 13px; font-weight: 500; color: var(--text-dim); }
+    .exec-q { margin-top: 4px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .exec-note { font-size: 12px; color: var(--text-dim); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border-color); background: #fff; }
+    .exec-part { padding: 22px 24px 24px 24px; }
+    .exec-part + .exec-part { border-top: 1px solid var(--border-color); }
+    .exec-part-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px; }
+    .exec-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; font-family: var(--font-mono); font-size: 12px; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); }
+    
+
+    /* ---------------- Footer ---------------- */
+    .site-footer { border-top: 1px solid var(--border-color); background: #fff; }
+    .footer-container { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
+    .footer-bottom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim); }
+    .footer-bottom-bar a { color: var(--text-main); text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 3px; transition: text-decoration-color .15s ease; }
+    .footer-bottom-bar a:hover { text-decoration-color: var(--text-main); }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 1180px) {
+      .sim-layout { grid-template-columns: minmax(0, 1fr); }
     }
-    .math-eq sub {
-      font-size: 0.70em;
-      line-height: 0;
-      position: relative;
-      vertical-align: baseline;
-      bottom: -0.22em;
-      font-family: inherit;
-    }
-    .math-eq sup {
-      font-size: 0.70em;
-      line-height: 0;
-      position: relative;
-      vertical-align: baseline;
-      top: -0.42em;
-      font-family: inherit;
-    }
-    .math-arrow {
-      color: var(--accent-cyan);
-      font-size: 1.25rem;
-      margin: 0 10px;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      vertical-align: middle;
-      text-align: center;
-      padding: 0 4px;
-      font-size: 0.95em;
-      line-height: 1.0;
-    }
-    .frac .num {
-      border-bottom: 1.2px solid #cbd5e1;
-      padding-bottom: 3px;
-      display: block;
-    }
-    .frac .den {
-      padding-top: 3px;
-      display: block;
-    }
-    .bracket {
-      font-size: 1.35em;
-      line-height: 1;
-      vertical-align: middle;
-      color: #94a3b8;
-    }
-    .sum-block {
-      display: inline-flex;
-      align-items: center;
-      vertical-align: middle;
-      margin-right: 4px;
-    }
-    .sum-sign {
-      font-size: 1.6em;
-      line-height: 1;
-      color: var(--accent-amber);
-      font-weight: 300;
-      margin-right: 2px;
-    }
-    .sum-limits {
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 2.2em;
-      font-size: 0.65em;
-      line-height: 1;
-      text-align: center;
-    }
-    .math-sub-heading {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.80rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin: 14px 0 4px 0;
-      border-top: 1px solid var(--border-color);
-      padding-top: 10px;
-    }
-    .param-pill-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 8px 0;
-    }
-    .param-pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      padding: 5px 12px;
-      border-radius: 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--accent-cyan);
-    }
-    .param-pill sub {
-      font-size: 0.75em;
-      bottom: -0.2em;
-    }
-    .param-pill sup {
-      font-size: 0.75em;
-      top: -0.35em;
+    @media (max-width: 760px) {
+      .nav-container { padding: 0 16px; }
+      .brand-subtitle { display: none; }
+      .nav-link-out span { display: none; }
+      .app-main { padding: 20px 16px 48px; }
+      .engine-toggle-group { grid-template-columns: 1fr; }
+      .metric-grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .metric-cell:nth-child(2) { border-right: 0; }
+      .metric-cell:nth-child(-n+2) { border-bottom: 1px solid var(--border-color); }
+      .doc-card { padding: 20px; }
+      .math-eq { font-size: 18px; }
+      .status-pills { width: 100%; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="top-navbar">
     <div class="nav-container">
       <div class="brand-group">
-        <span class="brand-logo-badge">BITS PILANI</span>
-        <div>
-          <div class="brand-title">Autonomous AI Copilot for Chemical Process Engineering</div>
+        <span class="brand-logo-badge">BITS</span>
+        <div style="min-width:0">
+          <div class="brand-title">Flash separator copilot</div>
           <div class="brand-subtitle">
-            <span>DOP CHE F376 / F377</span>
-            <span>&bull;</span>
-            <span>Investigators: Ayushya Ramesh Ojha (2024A1PS1228P) &amp; Aryan Jain</span>
+            <span>CHE F376 / F377 design project</span>
+            <span aria-hidden="true">·</span>
+            <span>Ayushya Ramesh Ojha (2024A1PS1228P) &amp; Aryan Jain</span>
           </div>
         </div>
       </div>
-      <nav class="nav-tabs">
-        <button class="nav-tab-btn active" onclick="switchTab('tab-sim', this)">Interactive Simulator</button>
-        <button class="nav-tab-btn" onclick="switchTab('tab-how', this)">User Guide</button>
-        <button class="nav-tab-btn" onclick="switchTab('tab-explainer', this)">Technical Explainer</button>
-        <button class="nav-tab-btn" onclick="switchTab('tab-limitations', this)">Full-Scale Limitations</button>
-        <button class="nav-tab-btn" onclick="switchTab('tab-assistive-tech', this)">Assistive AI Roadmap</button>
+      <div class="nav-actions">
+        <span class="active-section-pill" id="activeSectionPill" aria-hidden="true">Simulator</span>
+        <button class="nav-dropdown-btn" id="navDropdownToggle" onclick="toggleNavDropdown()" tabindex="-1" aria-hidden="true">Sections</button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu" aria-hidden="true"></div>
+        <a class="nav-link-out" href="https://ayushya16.github.io/optimaa/">
+          <span>Optimaa</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="nav-tabs-row">
+      <nav class="nav-tabs" aria-label="Sections">
+        <button class="nav-tab-btn active" onclick="selectTabFromDropdown('tab-sim', 'Simulator')">Simulator</button>
+        <button class="nav-tab-btn" onclick="selectTabFromDropdown('tab-how', 'User guide')">User guide</button>
+        <button class="nav-tab-btn" onclick="selectTabFromDropdown('tab-explainer', 'Explainer')">Technical explainer</button>
+        <button class="nav-tab-btn" onclick="selectTabFromDropdown('tab-limitations', 'Limitations')">Scale limitations</button>
+        <button class="nav-tab-btn" onclick="selectTabFromDropdown('tab-assistive-tech', 'Roadmap')">Assistive AI roadmap</button>
       </nav>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="app-main">
+  <main class="app-main" id="main">
 
     <!-- ================================================================= -->
     <!-- TAB 1: HIGH-END CAD / P&ID INTERACTIVE SIMULATOR                  -->
     <!-- ================================================================= -->
     <div id="tab-sim" class="tab-content active">
+      <div class="sim-intro">
+        <div>
+          <div class="sim-eyebrow">Interactive simulator</div>
+          <h1 class="sim-h1">One flash drum, solved live. <em>The copilot checks every value first</em></h1>
+          <p class="sim-lead">Move temperature, pressure, feed and flow. The Rachford-Rice solver runs in your browser in under a millisecond, the same way the headless DWSIM and Aspen HYSYS scripts drive the real simulators.</p>
+        </div>
+      </div>
+
       <!-- SIMULATOR ENGINE TOGGLE BAR -->
       <div class="engine-switcher-container">
         <div class="engine-switcher-inner">
@@ -1176,9 +532,9 @@
           </div>
         </div>
         <div class="status-pills">
-          <span class="status-pill">RESIDUAL &lt; 10^-10</span>
-          <span class="status-pill">BALANCE ERROR &lt; 10^-11</span>
-          <span class="status-pill" style="color:var(--accent-blue); border-color:var(--accent-blue);">SOLVE TIME: 0.4 ms</span>
+          <span class="status-pill">Residual &lt; 10<sup>−10</sup></span>
+          <span class="status-pill">Balance error &lt; 10<sup>−11</sup></span>
+          <span class="status-pill">Solve time 0.4&nbsp;ms</span>
         </div>
       </div>
 
@@ -1193,32 +549,32 @@
             <div class="eng-card-header">
               <span class="card-heading">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                P&amp;ID Flowsheet &bull; V-101 Isothermal Flash Separator
+                <span id="pfdTitle">P&amp;ID flowsheet · V-101 isothermal flash separator</span>
               </span>
-              <span class="card-tag">PFD-101 &bull; 60 FPS DYNAMIC</span>
+              <span class="card-tag">PFD-101</span>
             </div>
 
             <!-- Authentic Industrial Process P&ID SVG Viewport -->
             <div class="pfd-viewport">
-              <svg class="pfd-svg" viewBox="0 0 760 360">
+              <svg class="pfd-svg" viewBox="0 0 760 360" role="img" aria-label="Process flow diagram of the flash separator with feed, vapour and liquid streams">
                 <defs>
                   <!-- Steel Vessel Gradients -->
                   <linearGradient id="vesselBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#1e293b" />
-                    <stop offset="25%" stop-color="#334155" />
-                    <stop offset="50%" stop-color="#475569" />
-                    <stop offset="75%" stop-color="#334155" />
-                    <stop offset="100%" stop-color="#1e293b" />
+                    <stop offset="0%" stop-color="#f1f5f9" />
+                    <stop offset="25%" stop-color="#ffffff" />
+                    <stop offset="50%" stop-color="#f8fafc" />
+                    <stop offset="75%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#f1f5f9" />
                   </linearGradient>
                   
                   <linearGradient id="liquidGradReal" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="rgba(16, 185, 129, 0.45)" />
-                    <stop offset="100%" stop-color="rgba(5, 150, 105, 0.95)" />
+                    <stop offset="0%" stop-color="rgba(16, 185, 129, 0.35)" />
+                    <stop offset="100%" stop-color="rgba(5, 150, 105, 0.85)" />
                   </linearGradient>
 
                   <linearGradient id="vaporGradReal" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stop-color="rgba(56, 189, 248, 0.05)" />
-                    <stop offset="100%" stop-color="rgba(56, 189, 248, 0.35)" />
+                    <stop offset="0%" stop-color="rgba(2, 132, 199, 0.05)" />
+                    <stop offset="100%" stop-color="rgba(2, 132, 199, 0.25)" />
                   </linearGradient>
 
                   <!-- Demister Mesh Pattern -->
@@ -1229,19 +585,19 @@
                 </defs>
 
                 <!-- Ground Foundation & Vessel Skirt Support -->
-                <rect x="330" y="270" width="100" height="35" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-                <line x1="310" y1="305" x2="450" y2="305" stroke="#475569" stroke-width="4" />
+                <rect x="330" y="270" width="100" height="35" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+                <line x1="310" y1="305" x2="450" y2="305" stroke="#94a3b8" stroke-width="4" />
                 <!-- Anchor Bolts -->
-                <circle cx="338" cy="300" r="2.5" fill="#94a3b8" />
-                <circle cx="422" cy="300" r="2.5" fill="#94a3b8" />
+                <circle cx="338" cy="300" r="2.5" fill="#64748b" />
+                <circle cx="422" cy="300" r="2.5" fill="#64748b" />
 
                 <!-- Vessel Outline: 2:1 Ellipsoidal Heads + Cylindrical Shell -->
                 <!-- Top Head -->
-                <path d="M 330 90 C 330 45, 430 45, 430 90" fill="url(#vesselBodyGrad)" stroke="#64748b" stroke-width="2" />
+                <path d="M 330 90 C 330 45, 430 45, 430 90" fill="url(#vesselBodyGrad)" stroke="#475569" stroke-width="2" />
                 <!-- Cylindrical Shell -->
-                <rect x="330" y="90" width="100" height="180" fill="url(#vesselBodyGrad)" stroke="#64748b" stroke-width="2" />
+                <rect x="330" y="90" width="100" height="180" fill="url(#vesselBodyGrad)" stroke="#475569" stroke-width="2" />
                 <!-- Bottom Head -->
-                <path d="M 330 270 C 330 310, 430 310, 430 270" fill="url(#vesselBodyGrad)" stroke="#64748b" stroke-width="2" />
+                <path d="M 330 270 C 330 310, 430 310, 430 270" fill="url(#vesselBodyGrad)" stroke="#475569" stroke-width="2" />
 
                 <!-- Dynamic Vapor Headspace & Liquid Holdup -->
                 <g clip-path="url(#vesselClip)">
@@ -1265,7 +621,7 @@
 
                 <!-- Internal Demister Mesh Pad (Entrainment Separator) -->
                 <rect x="340" y="105" width="80" height="14" fill="url(#meshPattern)" stroke="#94a3b8" stroke-width="1.2" />
-                <text x="380" y="115" fill="#f8fafc" font-size="7.5" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">DEMISTER PAD</text>
+                <text x="380" y="115" fill="#f8fafc" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">DEMISTER PAD</text>
 
                 <!-- Internal Feed Baffle Plate / Inlet Distributor -->
                 <path d="M 330 180 L 355 180 L 355 198" fill="none" stroke="#94a3b8" stroke-width="2.5" />
@@ -1273,8 +629,8 @@
                 <!-- Pressure Relief Valve (PSV-101) on Top Head Nozzle -->
                 <path d="M 380 48 L 380 25 L 368 18 L 368 32 L 380 25" fill="#f43f5e" stroke="#f43f5e" stroke-width="1.2" />
                 <line x1="368" y1="25" x2="350" y2="25" stroke="#f43f5e" stroke-width="1.5" />
-                <circle cx="340" cy="25" r="9" fill="#12141c" stroke="#f43f5e" stroke-width="1.2" />
-                <text x="340" y="28" fill="#f43f5e" font-size="6.5" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">PSV</text>
+                <circle cx="340" cy="25" r="9" fill="#ffffff" stroke="#f43f5e" stroke-width="1.2" />
+                <text x="340" y="28" fill="#f43f5e" font-size="6.5" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">PSV</text>
 
                 <!-- Level Controller Valve (LCV-101) on Bottoms Line -->
                 <g transform="translate(480, 315)">
@@ -1283,8 +639,8 @@
                   <polygon points="14,0 28,-7 28,7" fill="#10b981" />
                   <!-- Actuator Stem & Diaphragm -->
                   <line x1="14" y1="0" x2="14" y2="-12" stroke="#10b981" stroke-width="1.5" />
-                  <path d="M 6 -12 C 6 -18, 22 -18, 22 -12 Z" fill="#12141c" stroke="#10b981" stroke-width="1.2" />
-                  <text x="14" y="-22" fill="#10b981" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">LCV-101</text>
+                  <path d="M 6 -12 C 6 -18, 22 -18, 22 -12 Z" fill="#ffffff" stroke="#10b981" stroke-width="1.2" />
+                  <text x="14" y="-22" fill="#10b981" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">LCV-101</text>
                 </g>
 
                 <!-- PIPING ARCHITECTURE -->
@@ -1302,35 +658,35 @@
 
                 <!-- P&ID INSTRUMENTATION BUBBLES -->
                 <!-- Feed Temp Transmitter TIT-101 -->
-                <circle cx="160" cy="135" r="14" fill="#12141c" stroke="#38bdf8" stroke-width="1.5" />
-                <line x1="160" y1="149" x2="160" y2="180" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 3" />
-                <text x="160" y="138" fill="#38bdf8" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">TIT-101</text>
+                <circle cx="160" cy="135" r="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+                <line x1="160" y1="149" x2="160" y2="180" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="160" y="138" fill="#0284c7" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">TIT-101</text>
 
                 <!-- Overhead Pressure Transmitter PIT-101 -->
-                <circle cx="560" cy="55" r="14" fill="#12141c" stroke="#60a5fa" stroke-width="1.5" />
-                <line x1="560" y1="41" x2="560" y2="16" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 3" />
-                <text x="560" y="58" fill="#60a5fa" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">PIT-101</text>
+                <circle cx="560" cy="55" r="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+                <line x1="560" y1="41" x2="560" y2="16" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="560" y="58" fill="#2563eb" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">PIT-101</text>
 
                 <!-- Level Indicator Controller LIC-101 -->
-                <circle cx="440" cy="230" r="14" fill="#12141c" stroke="#34d399" stroke-width="1.5" />
-                <line x1="429" y1="230" x2="440" y2="230" stroke="#34d399" stroke-width="1.2" />
-                <line x1="454" y1="230" x2="494" y2="230" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 3" />
-                <line x1="494" y1="230" x2="494" y2="295" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 3" />
-                <text x="440" y="233" fill="#34d399" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">LIC-101</text>
+                <circle cx="440" cy="230" r="14" fill="#ffffff" stroke="#059669" stroke-width="1.5" />
+                <line x1="429" y1="230" x2="440" y2="230" stroke="#059669" stroke-width="1.2" />
+                <line x1="454" y1="230" x2="494" y2="230" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3" />
+                <line x1="494" y1="230" x2="494" y2="295" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="440" y="233" fill="#059669" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">LIC-101</text>
 
                 <!-- VESSEL TAG BADGE -->
                 <g transform="translate(345, 142)">
-                  <rect x="0" y="0" width="70" height="34" rx="4" fill="#090a0f" stroke="#475569" stroke-width="1" />
-                  <text x="35" y="14" fill="#ffffff" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="800">V-101</text>
-                  <text id="pfdVesselPsi" x="35" y="26" fill="var(--accent-blue)" font-size="8.5" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="700">&psi; = 0.297</text>
+                  <rect x="0" y="0" width="70" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                  <text x="35" y="14" fill="#0f172a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="800">V-101</text>
+                  <text id="pfdVesselPsi" x="35" y="26" fill="var(--accent-blue)" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="700">&psi; = 0.297</text>
                 </g>
 
                 <!-- LIVE STREAM DATA BOXES (PFD INSPECTION TAGS) -->
                 <!-- 1. FEED TAG S-101 -->
                 <g transform="translate(40, 202)">
-                  <rect x="0" y="0" width="165" height="58" rx="5" fill="rgba(15, 23, 42, 0.92)" stroke="var(--border-light)" stroke-width="1" />
-                  <rect x="0" y="0" width="165" height="16" rx="5 5 0 0" fill="#1e293b" />
-                  <text x="8" y="12" fill="var(--accent-blue)" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="700"><span id="tagFeed">STREAM S-101 [FEED]</span></text>
+                  <rect x="0" y="0" width="165" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                  <rect x="0" y="0" width="165" height="16" rx="5 5 0 0" fill="#f8fafc" />
+                  <text x="8" y="12" fill="var(--accent-amber)" font-size="9" font-family="'Geist Mono', monospace" font-weight="700"><tspan id="tagFeed">STREAM S-101 [FEED]</tspan></text>
                   <text id="pfdFeedTP" x="8" y="30" class="stream-tag-box">360.0 K &bull; 1.013 bar</text>
                   <text id="pfdFeedFlow" x="8" y="42" class="stream-tag-box">3600 kg/h &bull; 31.21 mol/s</text>
                   <text id="pfdFeedComp" x="8" y="53" class="stream-tag-box">z_EtOH: 0.5000 &bull; z_H2O: 0.5000</text>
@@ -1338,9 +694,9 @@
 
                 <!-- 2. VAPOR TAG S-102 -->
                 <g transform="translate(540, 40)">
-                  <rect x="0" y="0" width="170" height="58" rx="5" fill="rgba(15, 23, 42, 0.92)" stroke="var(--border-light)" stroke-width="1" />
-                  <rect x="0" y="0" width="170" height="16" rx="5 5 0 0" fill="#1e293b" />
-                  <text x="8" y="12" fill="var(--accent-blue)" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="700"><span id="tagVap">STREAM S-102 [VAPOR]</span></text>
+                  <rect x="0" y="0" width="170" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                  <rect x="0" y="0" width="170" height="16" rx="5 5 0 0" fill="#f8fafc" />
+                  <text x="8" y="12" fill="var(--accent-cyan)" font-size="9" font-family="'Geist Mono', monospace" font-weight="700"><tspan id="tagVap">STREAM S-102 [VAPOR]</tspan></text>
                   <text id="pfdVapState" x="8" y="30" class="stream-tag-box">V/F: 0.2969 (29.7%)</text>
                   <text id="pfdVapFlow" x="8" y="42" class="stream-tag-box">1182.5 kg/h &bull; 9.27 mol/s</text>
                   <text id="pfdVapComp" x="8" y="53" class="stream-tag-box">y_EtOH: 0.6214 &bull; y_H2O: 0.3786</text>
@@ -1348,9 +704,9 @@
 
                 <!-- 3. LIQUID TAG S-103 -->
                 <g transform="translate(540, 240)">
-                  <rect x="0" y="0" width="170" height="58" rx="5" fill="rgba(15, 23, 42, 0.92)" stroke="var(--border-light)" stroke-width="1" />
-                  <rect x="0" y="0" width="170" height="16" rx="5 5 0 0" fill="#1e293b" />
-                  <text x="8" y="12" fill="var(--accent-teal)" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="700"><span id="tagLiq">STREAM S-103 [LIQUID]</span></text>
+                  <rect x="0" y="0" width="170" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                  <rect x="0" y="0" width="170" height="16" rx="5 5 0 0" fill="#f8fafc" />
+                  <text x="8" y="12" fill="var(--accent-teal)" font-size="9" font-family="'Geist Mono', monospace" font-weight="700"><tspan id="tagLiq">STREAM S-103 [LIQUID]</tspan></text>
                   <text id="pfdLiqState" x="8" y="30" class="stream-tag-box">L/F: 0.7031 (70.3%)</text>
                   <text id="pfdLiqFlow" x="8" y="42" class="stream-tag-box">2417.5 kg/h &bull; 21.94 mol/s</text>
                   <text id="pfdLiqComp" x="8" y="53" class="stream-tag-box">x_EtOH: 0.4487 &bull; x_H2O: 0.5513</text>
@@ -1362,24 +718,24 @@
             <!-- Quantitative Telemetry Ribbon -->
             <div class="metric-grid-4">
               <div class="metric-cell">
-                <div class="m-label">Vapor Fraction (&psi;)</div>
+                <div class="m-label">Vapour fraction (&psi;)</div>
                 <div id="mPsi" class="m-val" style="color:var(--accent-blue);">0.2969</div>
-                <div class="m-sub">Rachford-Rice Root</div>
+                <div class="m-sub">Rachford-Rice root</div>
               </div>
               <div class="metric-cell">
-                <div class="m-label">Overhead Cut</div>
+                <div class="m-label">Overhead cut</div>
                 <div id="mVapSplit" class="m-val" style="color:#38bdf8;">32.8%</div>
-                <div class="m-sub">Mass Basis (kg/h)</div>
+                <div class="m-sub">Mass basis, kg/h</div>
               </div>
               <div class="metric-cell">
-                <div class="m-label">Ethanol Enrichment</div>
+                <div class="m-label" id="metric3Title">Ethanol enrichment</div>
                 <div id="mEnrich" class="m-val" style="color:var(--accent-teal);">+24.3%</div>
                 <div class="m-sub">y_EtOH vs z_EtOH</div>
               </div>
               <div class="metric-cell">
-                <div class="m-label">Mass Balance Error</div>
-                <div id="mError" class="m-val" style="color:var(--accent-teal);">&lt; 10^-11</div>
-                <div class="m-sub">Absolute Residual</div>
+                <div class="m-label">Mass balance error</div>
+                <div id="mError" class="m-val" style="color:var(--accent-teal);">&lt; 10<sup>−11</sup></div>
+                <div class="m-sub">Absolute residual</div>
               </div>
             </div>
 
@@ -1444,12 +800,12 @@
             <div class="eng-card-header">
               <span class="card-heading">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-3 3"/></svg>
-                T-xy Thermodynamic Phase Envelope &bull; Real-Time Tie-Line Tracker
+                <span id="phaseChartTitle">T-xy phase envelope · live tie-line</span>
               </span>
               <span id="txyPressureBadge" class="card-tag">P = 1.013 bar &bull; Wilson / NRTL VLE</span>
             </div>
             <div class="phase-diag-wrap">
-              <canvas id="canvasVLE" width="700" height="200"></canvas>
+              <canvas id="canvasVLE" width="700" height="200" role="img" aria-label="Phase envelope chart with the current feed state marked"></canvas>
             </div>
           </div>
 
@@ -1463,9 +819,9 @@
             <div class="eng-card-header">
               <span class="card-heading">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Process Operating Specifications
+                Operating conditions
               </span>
-              <span class="card-tag">NEWTON-RAPHSON VLE</span>
+              <span class="card-tag">Newton-Raphson VLE</span>
             </div>
 
             <div class="control-block">
@@ -1479,9 +835,9 @@
                   </div>
                 </div>
                 <div class="slider-stepper-wrap">
-                  <button class="step-btn" onclick="stepSlider('sliderTemp', -0.5)">-</button>
-                  <input type="range" id="sliderTemp" min="330.0" max="390.0" step="0.5" value="360.0" oninput="updateSimulation()" onchange="updateSimulation()">
-                  <button class="step-btn" onclick="stepSlider('sliderTemp', 0.5)">+</button>
+                  <button class="step-btn" onclick="stepSlider('sliderTemp', -0.5)" aria-label="Decrease">−</button>
+                  <input type="range" aria-label="Feed temperature" id="sliderTemp" min="330.0" max="390.0" step="0.5" value="360.0" oninput="updateSimulation()" onchange="updateSimulation()">
+                  <button class="step-btn" onclick="stepSlider('sliderTemp', 0.5)" aria-label="Increase">+</button>
                 </div>
               </div>
 
@@ -1494,9 +850,9 @@
                   </div>
                 </div>
                 <div class="slider-stepper-wrap">
-                  <button class="step-btn" onclick="stepSlider('sliderPress', -0.05)">-</button>
-                  <input type="range" id="sliderPress" min="0.200" max="2.500" step="0.025" value="1.013" oninput="updateSimulation()" onchange="updateSimulation()">
-                  <button class="step-btn" onclick="stepSlider('sliderPress', 0.05)">+</button>
+                  <button class="step-btn" onclick="stepSlider('sliderPress', -0.05)" aria-label="Decrease">−</button>
+                  <input type="range" aria-label="Feed pressure" id="sliderPress" min="0.200" max="2.500" step="0.025" value="1.013" oninput="updateSimulation()" onchange="updateSimulation()">
+                  <button class="step-btn" onclick="stepSlider('sliderPress', 0.05)" aria-label="Increase">+</button>
                 </div>
               </div>
 
@@ -1509,9 +865,9 @@
                   </div>
                 </div>
                 <div class="slider-stepper-wrap">
-                  <button class="step-btn" onclick="stepSlider('sliderZEtOH', -0.02)">-</button>
-                  <input type="range" id="sliderZEtOH" min="0.05" max="0.95" step="0.01" value="0.50" oninput="updateSimulation()" onchange="updateSimulation()">
-                  <button class="step-btn" onclick="stepSlider('sliderZEtOH', 0.02)">+</button>
+                  <button class="step-btn" onclick="stepSlider('sliderZEtOH', -0.02)" aria-label="Decrease">−</button>
+                  <input type="range" aria-label="Feed composition" id="sliderZEtOH" min="0.05" max="0.95" step="0.01" value="0.50" oninput="updateSimulation()" onchange="updateSimulation()">
+                  <button class="step-btn" onclick="stepSlider('sliderZEtOH', 0.02)" aria-label="Increase">+</button>
                 </div>
               </div>
 
@@ -1524,9 +880,9 @@
                   </div>
                 </div>
                 <div class="slider-stepper-wrap">
-                  <button class="step-btn" onclick="stepSlider('sliderFlow', -200)">-</button>
-                  <input type="range" id="sliderFlow" min="1000" max="10000" step="100" value="3600" oninput="updateSimulation()" onchange="updateSimulation()">
-                  <button class="step-btn" onclick="stepSlider('sliderFlow', 200)">+</button>
+                  <button class="step-btn" onclick="stepSlider('sliderFlow', -200)" aria-label="Decrease">−</button>
+                  <input type="range" aria-label="Feed mass flow" id="sliderFlow" min="1000" max="10000" step="100" value="3600" oninput="updateSimulation()" onchange="updateSimulation()">
+                  <button class="step-btn" onclick="stepSlider('sliderFlow', 200)" aria-label="Increase">+</button>
                 </div>
               </div>
 
@@ -1543,7 +899,7 @@
             </div>
 
             <!-- DWSIM Headless Automation Telemetry Terminal -->
-            <div class="terminal-view" id="consoleLog">
+            <div class="terminal-view" id="telemetryLog" aria-live="polite">
               <div class="log-line"><span class="log-ts">[00:00.01]</span> <span class="log-tag">[INIT]</span> DWSIM Automation3 headless runtime initialized.</div>
               <div class="log-line"><span class="log-ts">[00:00.04]</span> <span class="log-tag">[FLOW]</span> Created empty flowsheet container in memory.</div>
               <div class="log-line"><span class="log-ts">[00:00.08]</span> <span class="log-tag">[VLE]</span> Attached Wilson activity package for Ethanol-Water.</div>
@@ -1557,17 +913,15 @@
             <div class="control-block" style="padding-top: 0;">
               <div class="copilot-hud">
                 <div class="copilot-badge">
-                  <span class="pulse-dot" style="width:7px; height:7px;"></span>
-                  <span>AI Copilot Active Recommendation</span>
-                  <span style="margin-left:auto; font-family:'JetBrains Mono',monospace; color:var(--accent-teal);">CONFIDENCE: 98.4%</span>
+                  <span>Copilot suggestion</span>
                 </div>
                 <div id="copilotTitle" class="copilot-title">Operating in Optimal VLE Separation Window</div>
                 <div id="copilotDesc" class="copilot-body">
                   At 360.0 K and 1.013 bar, the flash drum achieves a 29.7% vapor split with ethanol enriched from 50.0% to 62.1 mol%. Relative volatility &alpha; = 2.02.
                 </div>
                 <div class="copilot-actions">
-                  <button class="action-btn action-btn-primary" onclick="copilotApplyOptimal()">Auto-Optimize for 50% Cut</button>
-                  <button class="action-btn action-btn-secondary" onclick="copilotBatchRun()">Run Headless Batch</button>
+                  <button class="action-btn action-btn-primary" onclick="copilotApplyOptimal()">Optimise for a 50% cut</button>
+                  <button class="action-btn action-btn-secondary" onclick="copilotBatchRun()">Run headless batch</button>
                 </div>
               </div>
             </div>
@@ -1628,7 +982,7 @@
           <div class="doc-card-title">4. Operating the Aspen HYSYS Simulation Engine</div>
           <p>Switching to the <strong>Aspen HYSYS</strong> engine via the top toggle button dynamically configures a high-pressure natural gas separation unit (V-201) solving the Peng-Robinson Equation of State (PR-EOS):</p>
           <ul>
-            <li><strong>Gas Wellhead Feed:</strong> Multi-component mixture containing Methane (75&ndash;85 mol%), Ethane (10 mol%), Propane (5&ndash;10 mol%), n-Butane (3&ndash;5 mol%), and n-Pentane+ (2&ndash;5 mol%).</li>
+            <li><strong>Gas Wellhead Feed:</strong> Multi-component mixture containing Methane (75-85 mol%), Ethane (10 mol%), Propane (5-10 mol%), n-Butane (3-5 mol%), and n-Pentane+ (2-5 mol%).</li>
             <li><strong>Separator Temperature (T):</strong> Adjust from -30.0 &deg;C (243.15 K) to +60.0 &deg;C (333.15 K) to observe phase transition from rich gas into two-phase liquid condensate holdup.</li>
             <li><strong>Separator Pressure (P):</strong> Range from 15.0 bar to 70.0 bar. Observe dense gas compressibility behavior and retrograde condensation where depressurization causes liquid dropout.</li>
             <li><strong>Condensate Richness (z_C3+):</strong> Scale heavy hydrocarbon content to examine Natural Gas Liquid (NGL) recovery margins.</li>
@@ -1757,7 +1111,7 @@
             </div>
           </div>
           <div class="doc-alert doc-alert-info" style="margin-top: 12px;">
-            <strong>Retrograde Condensation Physics:</strong> In high-pressure gas reservoirs near the cricondenbar (70&ndash;84 bar), isothermal depressurization causes the mixture to cross the dew-point boundary from the single-phase vapor into the two-phase region. Rather than expanding vapor, liquid condensate paradoxically drops out of the gas stream due to non-ideal dense fluid molecular interactions captured by PR-EOS.
+            <strong>Retrograde Condensation Physics:</strong> In high-pressure gas reservoirs near the cricondenbar (70-84 bar), isothermal depressurization causes the mixture to cross the dew-point boundary from the single-phase vapor into the two-phase region. Rather than expanding vapor, liquid condensate paradoxically drops out of the gas stream due to non-ideal dense fluid molecular interactions captured by PR-EOS.
           </div>
         </div>
 
@@ -1788,7 +1142,7 @@
           <div class="doc-card-title">2. Stiff Differential-Algebraic Equations (DAEs) in Multi-Stage Equipment</div>
           <p>Distillation columns and packed absorbers couple 50+ stages of non-linear MESH equations:</p>
           <ul>
-            <li>The resulting Jacobian matrix condition number &kappa;(J) frequently exceeds 10^12.</li>
+            <li>The resulting Jacobian matrix condition number &kappa;(J) frequently exceeds 10¹².</li>
             <li>Unconstrained AI parameter exploration causes stiff solver breakdown and matrix singularities.</li>
           </ul>
         </div>
@@ -1819,71 +1173,43 @@
         <!-- ============================================================= -->
         <!-- EXECUTIVE PLAIN-ENGLISH PRIMER: THE PRODUCT & SCALING LIMITS   -->
         <!-- ============================================================= -->
-        <div class="doc-card" style="border: 1px solid rgba(56, 189, 248, 0.4); background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 16, 30, 0.95) 100%); margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);">
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 10px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">Executive Plain-English Overview</span>
-              <span style="color: #ffffff; font-size: 15px; font-weight: 700;">What is the Product &amp; Why Can't It Be Built to Full Scale Overnight?</span>
+        <div class="doc-card exec-card">
+          <div class="exec-head">
+            <div>
+              <div class="exec-kicker">Plain-language overview</div>
+              <div class="exec-q">What the product is, and why it cannot be built at full scale overnight</div>
             </div>
-            <span style="font-size: 11px; color: var(--text-muted); background: rgba(255, 255, 255, 0.04); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.06);">Non-Technical Summary for Stakeholders</span>
+            <span class="exec-note">For non-technical readers</span>
           </div>
 
-          <!-- SUB-SECTION 1: WHAT IS THE PRODUCT -->
-          <div style="background: rgba(56, 189, 248, 0.05); border-left: 3px solid var(--accent-blue); padding: 14px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px;">
-            <div style="font-size: 14px; font-weight: 700; color: var(--accent-blue); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-              <span>💡 Part 1: What is the Product? (Think "GitHub Copilot for Desktop Engineering")</span>
-            </div>
-            <p style="margin-bottom: 10px;">
-              If you write software code, tools like <strong>GitHub Copilot</strong> or <strong>Cursor</strong> watch what you type, guess what function you want next, and write it for you with one click. 
-              <strong>Our product does the exact same thing, but for heavy desktop engineering software</strong>—starting with chemical plant simulators like Aspen HYSYS and DWSIM, and eventually expanding to CAD/CAM tools like AutoCAD and SolidWorks.
-            </p>
-            <p style="margin-bottom: 10px;">
-              Currently, setting up a chemical process simulation is agonizingly manual: an engineer must click through dozens of deep legacy menus, pick from over 50 confusing thermodynamic equations, type in hundreds of temperature/pressure values by hand, and wire up complex pipelines. One wrong choice causes the mathematical solver to crash with cryptic error codes.
-            </p>
-            <p style="margin-bottom: 8px;"><strong>How our ambient copilot works in day-to-day practice:</strong></p>
-            <ul style="margin-bottom: 0;">
-              <li><strong>Ambient Background Observer:</strong> It quietly runs as a lightweight sidecar on the engineer's desktop, watching mouse clicks, open windows, and flowsheet connections without getting in the way.</li>
-              <li><strong>Intent Inference &amp; Smart Autocomplete:</strong> When an engineer places a flash drum or distillation column on the canvas, the AI infers what they are trying to achieve (e.g., <em>"separating ethanol from water"</em>) and proactively recommends the exact thermodynamic model (e.g., Wilson/NRTL) and operating parameters that will guarantee numerical convergence.</li>
-              <li><strong>Human-in-the-Loop Confirmation:</strong> The AI never takes unilateral control of the mouse or executes blind changes. Instead, it offers a translucent preview badge (like a ghost code completion). The engineer reviews the suggested inputs and presses <code>Tab</code> or clicks once to apply them instantly.</li>
-              <li><strong>Physical Pre-Check:</strong> Before dispatching any input into the simulator, our headless physics engine runs an ultra-fast verification in the background to ensure mass and energy balances are conserved and no physical hazard (like an overpressurized vessel) is created.</li>
+          <div class="exec-part">
+            <div class="exec-part-title"><span class="exec-num">1</span>What is the product? Think GitHub Copilot, for desktop engineering software</div>
+            <p>If you write code, tools like <strong>GitHub Copilot</strong> or <strong>Cursor</strong> watch what you type, guess the function you want next and write it in one click. <strong>Our product does the same for heavy desktop engineering software</strong>: first chemical plant simulators like Aspen HYSYS and DWSIM, later CAD and CAM tools like AutoCAD and SolidWorks.</p>
+            <p>Setting up a process simulation today is slow and manual. An engineer clicks through deep legacy menus, picks from more than 50 thermodynamic models, types hundreds of temperatures and pressures by hand and wires up the pipework. One wrong choice and the solver fails with a cryptic error.</p>
+            <p><strong>How the copilot works day to day:</strong></p>
+            <ul>
+              <li><strong>Background observer.</strong> A light sidecar on the engineer's desktop watches clicks, open windows and flowsheet connections without getting in the way.</li>
+              <li><strong>Intent and autocomplete.</strong> When an engineer places a flash drum or column, it infers the goal, for example separating ethanol from water, and suggests the thermodynamic model (Wilson or NRTL) and operating values that will converge.</li>
+              <li><strong>Human confirmation.</strong> It never takes the mouse or makes blind changes. It shows a translucent preview, like a ghost code completion, and the engineer presses <code>Tab</code> or clicks once to apply it.</li>
+              <li><strong>Physics pre-check.</strong> Before anything reaches the simulator, a headless physics engine checks that mass and energy balances hold and that no hazard, such as an over-pressured vessel, is created.</li>
             </ul>
           </div>
 
-          <!-- SUB-SECTION 2: WHY CAN'T IT BE BUILT TO FULL SCALE YET -->
-          <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--accent-amber); padding: 14px 16px; border-radius: 0 6px 6px 0;">
-            <div style="font-size: 14px; font-weight: 700; color: var(--accent-amber); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-              <span>⚠️ Part 2: Why Can't It Be Built to a Full Scale Yet? (The 5 Fundamental Roadblocks)</span>
-            </div>
-            <p style="margin-bottom: 10px;">
-              Building an AI copilot for text code is relatively straightforward because code is plain text with open compilers and millions of open-source repositories on GitHub. Building an AI copilot for complex desktop engineering systems faces severe physical, technical, and data barriers that require rigorous phased R&amp;D:
-            </p>
-            <ul style="margin-bottom: 0;">
-              <li>
-                <strong>1. Legacy GUI Black Boxes (No Modern Web APIs):</strong> 
-                Commercial engineering tools like Aspen Plus, HYSYS, and ChemCAD were built 20 to 30 years ago on legacy Windows Win32/C++ architectures. They do not have modern web DOM trees or clean REST APIs. To "see" what an engineer is doing, we have to invent hybrid perception systems that combine operating system accessibility hooks with real-time computer vision screen scraping.
-              </li>
-              <li>
-                <strong>2. Real-World Physical Catastrophe vs. Harmless Code Bugs:</strong> 
-                If GitHub Copilot makes a mistake in Python code, your script throws a harmless error and you delete the line. In chemical plants, refineries, and nuclear facilities, an incorrect temperature, wrong pressure rating, or invalid activity package in the design can cause physical column flooding, equipment explosions, or millions of dollars in plant downtime. The AI cannot "hallucinate"—every single recommendation must be bounded by rigid physical conservation laws.
-              </li>
-              <li>
-                <strong>3. Proprietary Corporate Data &amp; Zero Public Datasets:</strong> 
-                GitHub has billions of lines of open-source code for training AI models. In industrial engineering, chemical flowsheets, proprietary catalyst recipes, and plant P&amp;IDs are closely guarded corporate trade secrets. There is no public dataset of 500,000 industrial plant flowsheets. Training data must be generated synthetically via automated headless simulation sweeps or learned privately on-premise.
-              </li>
-              <li>
-                <strong>4. The 60-Second Simulator Latency Trap:</strong> 
-                An interactive copilot must respond in under 100 milliseconds to feel intuitive. While our single-unit flash separator prototype solves in 0.4 milliseconds, a real-world industrial plant flowsheet with 30 unit blocks and recycle loops takes <strong>10 to 60+ seconds</strong> to converge in Aspen. An AI cannot explore trial actions in real time on the actual commercial simulator without first building ultra-fast neural network surrogate approximations.
-              </li>
-              <li>
-                <strong>5. Air-Gapped Security &amp; Intellectual Property Protection:</strong> 
-                Chemical conglomerates and manufacturing plants operate inside air-gapped, isolated networks without internet access to prevent industrial espionage. We cannot simply send plant diagrams to cloud APIs like OpenAI or Claude. The entire intelligence engine, computer vision stack, and physics verifier must run fully locally on modest desktop hardware.
-              </li>
+          <div class="exec-part">
+            <div class="exec-part-title"><span class="exec-num">2</span>Why it cannot be built at full scale yet: five roadblocks</div>
+            <p>A copilot for code is comparatively simple, because code is plain text with open compilers and millions of public repositories. Engineering desktop software has hard physical, technical and data barriers that need phased R&amp;D:</p>
+            <ul>
+              <li><strong>Legacy interfaces with no modern APIs.</strong> Aspen Plus, HYSYS and ChemCAD were built 20 to 30 years ago on Win32 and C++. There is no DOM or REST API, so seeing what an engineer does means combining OS accessibility hooks with real-time computer vision.</li>
+              <li><strong>Physical consequences, not harmless bugs.</strong> A bad line of Python throws an error. A wrong temperature, pressure rating or activity model in a plant design can cause column flooding, equipment failure or costly downtime. Every suggestion has to respect conservation laws.</li>
+              <li><strong>No public data.</strong> GitHub has billions of lines of open code. Industrial flowsheets, catalyst recipes and P&amp;IDs are trade secrets, so training data has to come from automated simulation sweeps or be learned privately on-premise.</li>
+              <li><strong>Simulator latency.</strong> A copilot has to answer in under 100&nbsp;ms. Our single flash drum solves in 0.4&nbsp;ms, but a real 30-unit plant with recycle loops takes <strong>10 to 60+ seconds</strong> in Aspen, so fast surrogate models are needed first.</li>
+              <li><strong>Air-gapped security.</strong> Chemical companies run isolated networks to protect their IP, so plant diagrams cannot go to cloud APIs. The whole engine, vision stack and physics checker must run locally on ordinary desktop hardware.</li>
             </ul>
           </div>
         </div>
 
         <div class="doc-card doc-card-accent">
-          <div class="doc-card-title">PILLAR 1: How Headless Simulation Leads to Assistive Tech Building</div>
+          <div class="doc-card-title">Pillar 1. How Headless Simulation Leads to Assistive Tech Building</div>
           <p>Current developer assistants (GitHub Copilot, Cursor) have transformed software engineering because code is structured, AST-parseable, and bounded by formal compiler syntaxes. Conversely, <strong>technical and industrial engineering software</strong> (Aspen Plus, DWSIM, ChemCAD, AutoCAD, SolidWorks, and industrial mold design) remains largely unassisted:</p>
           <ul>
             <li><strong>High Setup Burden:</strong> Before running a single simulation, an engineer must choose from 50+ property packages, enter binary parameters, specify stream enthalpies, and connect unit ports manually.</li>
@@ -1893,7 +1219,7 @@
         </div>
 
         <div class="doc-card doc-card-teal">
-          <div class="doc-card-title">PILLAR 2: What All Needs to Be Figured Out (Core Research Challenges)</div>
+          <div class="doc-card-title">Pillar 2. What All Needs to Be Figured Out (Core Research Challenges)</div>
           <ul>
             <li><strong>1. Telemetry vs. Vision in Legacy GUIs:</strong> Legacy engineering software runs on Win32, COM, or custom C++ canvas renderers where accessibility trees are often empty. We must engineer a hybrid observer combining OS accessibility hooks with real-time screen-diffing computer vision (&lt; 50 ms latency).</li>
             <li><strong>2. Dynamic Flowsheet Knowledge Graph:</strong> Text tokens cannot capture stream topologies. We must develop Flowsheet Graph Neural Networks (GNNs) that encode unit blocks, connectivity matrices, phase envelopes, and user intent as an evolving topological state vector.</li>
@@ -1904,7 +1230,7 @@
         </div>
 
         <div class="doc-card doc-card-amber">
-          <div class="doc-card-title">PILLAR 3: Required Technical Capabilities &amp; System Architecture</div>
+          <div class="doc-card-title">Pillar 3. Required Technical Capabilities &amp; System Architecture</div>
           <ul>
             <li><strong>Layer 1 (Perception):</strong> Windows UI Automation (UIA3), Win32 event hooks, lightweight OpenCV frame-differencing, and OCR text extraction.</li>
             <li><strong>Layer 2 (Context Graph):</strong> Flowsheet Graph Neural Network (GNN) maintaining directed bipartite flowsheet graph (Streams &harr; Unit Blocks), coupled with SQLite vector memory.</li>
@@ -1915,7 +1241,7 @@
         </div>
 
         <div class="doc-card doc-card-accent">
-          <div class="doc-card-title">PILLAR 4: How Many More Things Are Needed to Build a User-Ready Product</div>
+          <div class="doc-card-title">Pillar 4. How Many More Things Are Needed to Build a User-Ready Product</div>
           <p>To bridge the gap from an academic DOP prototype to a scalable commercial B2B product, six critical engineering workstreams remain to be completed:</p>
           <ul>
             <li><strong>Workstream 1: Universal Simulator Connectors:</strong> Expand beyond DWSIM to build production COM/OLE connectors for Aspen Plus, ChemCAD, AVEVA PRO/II, and Honeywell UniSim.</li>
@@ -1931,8 +1257,14 @@
 
   </main>
 
-  <!-- Footer -->
-  
+  <footer class="site-footer">
+    <div class="footer-container" style="padding-top:24px; padding-bottom:24px;">
+      <div class="footer-bottom-bar">
+        <div>Part of Optimaa · Chemical AI project · Submitted to the PIEDS First Principles Fund</div>
+        <div><a href="https://ayushya16.github.io/optimaa/">See the Optimaa concept</a></div>
+      </div>
+    </div>
+  </footer>
 
   <!-- Real-Time Thermodynamic Simulation JavaScript Engine -->
   <script>
@@ -2296,7 +1628,7 @@
     function applyDWSIMUI() {
       safeSetText("statusEngineTitle", "Headless DWSIM Engine • Real-Time VLE Convergence Active");
       safeSetText("statusEngineSubtitle", "System: Ethanol-Water Non-Ideal Mixture • Wilson Liquid Activity Package • Newton-Raphson Rachford-Rice Solver");
-      safeSetText("pfdTitle", "P&ID FLOWSHEET • V-101 ISOTHERMAL FLASH SEPARATOR");
+      safeSetText("pfdTitle", "P&ID flowsheet · V-101 isothermal flash separator");
       safeSetText("vesselName", "FLASH DRUM");
       safeSetText("vesselSub", "V-101 (isothermal)");
       safeSetText("tagFeed", "STREAM S-101 [FEED]");
@@ -2331,15 +1663,15 @@
       }
 
       safeSetText("telemetryHeader", "DWSIM.Automation3 Trace");
-      safeSetText("phaseChartTitle", "T-x-y EQUILIBRIUM PHASE ENVELOPE (WILSON VLE)");
+      safeSetText("phaseChartTitle", "T-xy phase envelope · Wilson VLE");
       safeSetText("phaseChartSub", "Isobaric Phase Split at P = 1.013 bar");
-      safeSetText("metric3Title", "ETHANOL ENRICHMENT");
+      safeSetText("metric3Title", "Ethanol enrichment");
     }
 
     function applyHYSYSUI() {
       safeSetText("statusEngineTitle", "Headless Aspen HYSYS Engine • ActiveDocument COM Automation Active");
       safeSetText("statusEngineSubtitle", "System: Natural Gas & Condensate (C1/C2/C3/nC4/nC5+) • Peng-Robinson Equation of State (PR-EOS) • Accelerated Multi-Component Solver");
-      safeSetText("pfdTitle", "P&ID FLOWSHEET • V-201 HIGH-PRESSURE GAS-OIL SEPARATOR (HP SEPARATOR)");
+      safeSetText("pfdTitle", "P&ID flowsheet · V-201 high-pressure gas-oil separator");
       safeSetText("vesselName", "HP SEPARATOR");
       safeSetText("vesselSub", "V-201 (PR-EOS)");
       safeSetText("tagFeed", "STREAM S-201 [HP WELLHEAD FEED]");
@@ -2373,9 +1705,9 @@
       }
 
       safeSetText("telemetryHeader", "Aspen HYSYS ActiveDocument COM Trace");
-      safeSetText("phaseChartTitle", "NATURAL GAS P-T PHASE ENVELOPE (PENG-ROBINSON EOS)");
+      safeSetText("phaseChartTitle", "Natural gas P-T envelope · Peng-Robinson EOS");
       safeSetText("phaseChartSub", "Dew Point, Bubble Point & Retrograde Condensation Boundaries");
-      safeSetText("metric3Title", "NGL LIQUID RECOVERY");
+      safeSetText("metric3Title", "NGL liquid recovery");
     }
 
     function stepSlider(id, delta) {
@@ -2475,7 +1807,7 @@
       safeSetText("mCut", (res.psi * 100.0).toFixed(1) + "%");
       const enrich = ((res.y_etoh - res.z_etoh) / res.z_etoh) * 100.0;
       safeSetText("mEnrich", (enrich >= 0 ? "+" : "") + enrich.toFixed(1) + "%");
-      safeSetText("mError", "< 10^-11");
+      { const e = document.getElementById("mError"); if (e) e.innerHTML = "&lt; 10<sup>−11</sup>"; }
 
       // Vessel SVG Real-Time Animation
       safeSetText("pfdVesselName", "V-101");
@@ -2584,7 +1916,7 @@
       safeSetText("mCut", (res.beta * 100.0).toFixed(1) + "%");
       const ngl_rec = ((1.0 - res.beta) * 100.0);
       safeSetText("mEnrich", ngl_rec.toFixed(1) + "% NGL");
-      safeSetText("mError", "< 10^-11");
+      { const e = document.getElementById("mError"); if (e) e.innerHTML = "&lt; 10<sup>−11</sup>"; }
 
       // Vessel SVG Real-Time Animation
       safeSetText("pfdVesselName", "V-201");
@@ -2748,7 +2080,7 @@
             <td>${(res.z[i]*100).toFixed(2)}%</td>
             <td>${(res.y[i]*100).toFixed(2)}%</td>
             <td>${(res.x[i]*100).toFixed(2)}%</td>
-            <td style="font-family:'JetBrains Mono'">${res.K[i].toFixed(4)}</td>
+            <td style="font-family:'Geist Mono'">${res.K[i].toFixed(4)}</td>
             <td>${(res.F_mol_s * res.z[i]).toFixed(2)} mol/s</td>
             <td>${(res.V_mol_s * res.y[i]).toFixed(2)} mol/s</td>
             <td>${(res.L_mol_s * res.x[i]).toFixed(2)} mol/s</td>
@@ -2794,13 +2126,13 @@
       const cv = document.getElementById("canvasVLE");
       if (!cv) return;
       const ctx = cv.getContext("2d");
-      const W = cv.width, H = cv.height;
+      const DPR = 2, W = 700, H = 200; if (cv.width !== W * DPR) { cv.width = W * DPR; cv.height = H * DPR; } ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      ctx.fillStyle = "#090a0f";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
 
       // Grid
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.strokeStyle = "#f1f5f9";
       ctx.lineWidth = 1;
       for (let x = 60; x <= W - 40; x += 60) {
         ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, H - 40); ctx.stroke();
@@ -2810,14 +2142,14 @@
       }
 
       // Axes
-      ctx.strokeStyle = "#475569";
+      ctx.strokeStyle = "#94a3b8";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(60, 30); ctx.lineTo(60, H - 40); ctx.lineTo(W - 40, H - 40);
       ctx.stroke();
 
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "11px Inter";
+      ctx.fillStyle = "#475569";
+      ctx.font = "11px Geist";
       ctx.fillText("Ethanol Liquid & Vapor Mole Fraction (x, y)", W / 2 - 100, H - 12);
       ctx.save();
       ctx.translate(20, H / 2 + 30);
@@ -2834,7 +2166,7 @@
       const toY = temp => (H - 40) - ((temp - 340.0) / 45.0) * (H - 70);
 
       // Liquid Bubble Line (Cyan)
-      ctx.strokeStyle = "#06b6d4";
+      ctx.strokeStyle = "#0284c7";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let i = 0; i <= 50; i++) {
@@ -2851,7 +2183,7 @@
       ctx.stroke();
 
       // Vapor Dew Line (Amber)
-      ctx.strokeStyle = "#f59e0b";
+      ctx.strokeStyle = "#d97706";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let i = 0; i <= 50; i++) {
@@ -2870,7 +2202,7 @@
       // Tie-line at current operating T
       const opY = toY(res.T_K);
       if (res.psi > 0.0 && res.psi < 1.0 && opY >= 30 && opY <= H - 40) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.strokeStyle = "#0f172a";
         ctx.lineWidth = 1.5;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -2880,42 +2212,42 @@
         ctx.setLineDash([]);
 
         // Liquid Node (Green)
-        ctx.fillStyle = "#10b981";
+        ctx.fillStyle = "#059669";
         ctx.beginPath(); ctx.arc(toX(res.x_etoh), opY, 5, 0, 2 * Math.PI); ctx.fill();
 
         // Vapor Node (Blue)
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = "#0284c7";
         ctx.beginPath(); ctx.arc(toX(res.y_etoh), opY, 5, 0, 2 * Math.PI); ctx.fill();
       }
 
       // Operating Point Marker (Feed z, T)
       const feedX = toX(res.z_etoh);
-      ctx.fillStyle = "#f43f5e";
+      ctx.fillStyle = "#e11d48";
       ctx.beginPath(); ctx.arc(feedX, opY, 7, 0, 2 * Math.PI); ctx.fill();
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Legend
-      ctx.fillStyle = "#06b6d4"; ctx.fillRect(W - 190, 40, 12, 4);
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("Bubble Line (Liq)", W - 170, 44);
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(W - 190, 56, 12, 4);
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("Dew Line (Vap)", W - 170, 60);
-      ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(W - 184, 72, 4, 0, 2 * Math.PI); ctx.fill();
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("Feed State (z, T)", W - 170, 76);
+      ctx.fillStyle = "#0284c7"; ctx.fillRect(W - 190, 40, 12, 4);
+      ctx.fillStyle = "#334155"; ctx.fillText("Bubble Line (Liq)", W - 170, 44);
+      ctx.fillStyle = "#d97706"; ctx.fillRect(W - 190, 56, 12, 4);
+      ctx.fillStyle = "#334155"; ctx.fillText("Dew Line (Vap)", W - 170, 60);
+      ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 184, 72, 4, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = "#334155"; ctx.fillText("Feed State (z, T)", W - 170, 76);
     }
 
     function drawHYSYSCanvas(res) {
       const cv = document.getElementById("canvasVLE");
       if (!cv) return;
       const ctx = cv.getContext("2d");
-      const W = cv.width, H = cv.height;
+      const DPR = 2, W = 700, H = 200; if (cv.width !== W * DPR) { cv.width = W * DPR; cv.height = H * DPR; } ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      ctx.fillStyle = "#090a0f";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
 
       // Grid
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.strokeStyle = "#f1f5f9";
       ctx.lineWidth = 1;
       for (let x = 60; x <= W - 40; x += 60) {
         ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, H - 40); ctx.stroke();
@@ -2925,14 +2257,14 @@
       }
 
       // Axes
-      ctx.strokeStyle = "#475569";
+      ctx.strokeStyle = "#94a3b8";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(60, 30); ctx.lineTo(60, H - 40); ctx.lineTo(W - 40, H - 40);
       ctx.stroke();
 
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "11px Inter";
+      ctx.fillStyle = "#475569";
+      ctx.font = "11px Geist";
       ctx.fillText("Temperature T (°C)", W / 2 - 50, H - 12);
       ctx.save();
       ctx.translate(20, H / 2 + 40);
@@ -2947,11 +2279,9 @@
 
       // Critical Point: Tc = -12 °C, Pc = 78 bar
       const Tc = -12.0, Pc = 78.0;
-      // Cricondenbar: Pmax = 84 bar at T = -5 °C
-      // Cricondentherm: Tmax = 48 °C at P = 42 bar
 
       // 1. Bubble Point Curve (Liquid boundary, Cyan)
-      ctx.strokeStyle = "#06b6d4";
+      ctx.strokeStyle = "#0284c7";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(toX(-75), toY(2));
@@ -2959,7 +2289,7 @@
       ctx.stroke();
 
       // 2. Dew Point Curve (Vapor boundary, Amber)
-      ctx.strokeStyle = "#f59e0b";
+      ctx.strokeStyle = "#d97706";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(toX(Tc), toY(Pc));
@@ -2967,7 +2297,7 @@
       ctx.stroke();
 
       // Shaded Retrograde Condensation Zone
-      ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+      ctx.fillStyle = "rgba(217, 119, 6, 0.08)";
       ctx.beginPath();
       ctx.moveTo(toX(Tc), toY(Pc));
       ctx.bezierCurveTo(toX(10), toY(86), toX(52), toY(45), toX(35), toY(5));
@@ -2976,10 +2306,10 @@
       ctx.fill();
 
       // Critical Point Marker
-      ctx.fillStyle = "#818cf8";
+      ctx.fillStyle = "#4f46e5";
       ctx.beginPath(); ctx.arc(toX(Tc), toY(Pc), 6, 0, 2 * Math.PI); ctx.fill();
-      ctx.fillStyle = "#c7d2fe";
-      ctx.font = "10px Inter";
+      ctx.fillStyle = "#475569";
+      ctx.font = "10px Geist";
       ctx.fillText("Critical Point (-12°C, 78 bar)", toX(Tc) - 60, toY(Pc) - 10);
 
       // Live Operating Point (T, P)
@@ -2987,25 +2317,51 @@
       const opX = toX(opT_C);
       const opY = toY(res.P_bar);
 
-      ctx.fillStyle = "#f43f5e";
+      ctx.fillStyle = "#e11d48";
       ctx.beginPath(); ctx.arc(opX, opY, 8, 0, 2 * Math.PI); ctx.fill();
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Label at operating marker
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "11px Inter";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "11px Geist";
       ctx.fillText(`V-201 Operating: ${opT_C.toFixed(1)}°C, ${res.P_bar.toFixed(1)} bar`, opX + 12, opY - 6);
 
       // Legend
-      ctx.fillStyle = "#06b6d4"; ctx.fillRect(W - 200, 40, 12, 4);
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("Bubble Point Curve", W - 180, 44);
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(W - 200, 56, 12, 4);
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("Dew Point Curve", W - 180, 60);
-      ctx.fillStyle = "rgba(245, 158, 11, 0.4)"; ctx.fillRect(W - 200, 72, 12, 8);
-      ctx.fillStyle = "#e2e8f0"; ctx.fillText("2-Phase Retrograde Zone", W - 180, 78);
+      ctx.fillStyle = "#0284c7"; ctx.fillRect(W - 200, 40, 12, 4);
+      ctx.fillStyle = "#334155"; ctx.fillText("Bubble Point Curve", W - 180, 44);
+      ctx.fillStyle = "#d97706"; ctx.fillRect(W - 200, 56, 12, 4);
+      ctx.fillStyle = "#334155"; ctx.fillText("Dew Point Curve", W - 180, 60);
+      ctx.fillStyle = "rgba(217, 119, 6, 0.25)"; ctx.fillRect(W - 200, 72, 12, 8);
+      ctx.fillStyle = "#334155"; ctx.fillText("2-Phase Retrograde Zone", W - 180, 78);
     }
+
+    // Dropdown Navigation Helpers
+    function toggleNavDropdown() {
+      const menu = document.getElementById('navDropdownMenu');
+      if (menu) menu.classList.toggle('open');
+    }
+    function selectTabFromDropdown(tabId, label) {
+      switchTab(tabId);
+      const pill = document.getElementById('activeSectionPill');
+      if (pill) pill.textContent = label;
+      const menu = document.getElementById('navDropdownMenu');
+      if (menu) menu.classList.remove('open');
+      document.querySelectorAll('.nav-dropdown-item').forEach(el => el.classList.remove('active'));
+      const btn = document.querySelector(`.nav-dropdown-item[onclick*="${tabId}"]`);
+      if (btn) btn.classList.add('active');
+    }
+    document.addEventListener('click', function(e) {
+      const toggle = document.getElementById('navDropdownToggle');
+      const menu = document.getElementById('navDropdownMenu');
+      if (toggle && menu && !toggle.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+
+    window.toggleNavDropdown = toggleNavDropdown;
+    window.selectTabFromDropdown = selectTabFromDropdown;
 
     // Explicitly bind all interactive controllers to window scope
     window.setEngine = setEngine;
@@ -3056,6 +2412,7 @@
 
       applyDWSIMUI();
       updateSimulation();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updateSimulation());
     });
   </script>
 </body>
